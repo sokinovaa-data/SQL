@@ -1,0 +1,42 @@
+Combine lists with set operators
+Marketing plans a thank-you dinner in the USA and invites three groups of people.
+
+Tables you can use:
+
+Sales.Customers: CustomerID, FirstName, LastName, Country
+
+Sales.Employees: FirstName, LastName, Department
+
+Sales.Orders: CustomerID, OrderStatus
+
+Your task:
+
+Return two columns: FirstName, LastName.
+
+Group 1: the customers from the country 'USA'.
+
+Group 2: the employees whose department is 'Sales'.
+
+Group 3: the customers with at least one order with the status 'Delivered'.
+
+Each person appears only once.
+
+Sort by FirstName.
+
+
+
+-- Guest list from three groups of people, each person once
+-- Other tables: Sales.Employees, Sales.Orders
+-- Delete queries you don't need. Don't comment them out.
+SELECT FirstName,LastName
+FROM Sales.Customers AS c
+LEFT JOIN Sales.Orders AS o
+ON c.CustomerID=o.CustomerID
+WHERE c.country='USA' OR o.OrderStatus ='Delivered'
+
+UNION
+SELECT FirstName,LastName
+FROM Sales.Employees as e
+WHERE Department= 'Sales'
+
+
