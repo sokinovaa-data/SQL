@@ -1,0 +1,28 @@
+-- The finance list: every order from 2021-04-05 on, with the customer's name and country, oldest first.
+-- Other table: customers
+-- Delete queries you don't need. Don't comment them out.
+SELECT 
+o. order_id, 
+o.order_date, 
+o.sales, 
+c.first_name, 
+c.country
+FROM orders AS o 
+LEFT JOIN customers AS c
+ON o.customer_id=c.id
+WHERE o.order_date >='2021-04-05'
+ORDER BY o.order_date ASC
+
+
+
+___________________________________________________________________________________
+-- The coaching list: employees who handled no current order, highest salary first.
+-- Other table: Sales.Orders
+-- Delete queries you don't need. Don't comment them out.
+SELECT 
+ e.EmployeeID, e.FirstName, e.LastName, e.Department, e.Salary
+FROM Sales.Employees AS e
+LEFT JOIN Sales.Orders AS o
+ON e.EmployeeID=o.SalesPersonID
+WHERE OrderID IS NULL
+ORDER BY salary DESC;
