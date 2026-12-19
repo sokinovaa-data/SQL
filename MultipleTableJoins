@@ -1,0 +1,21 @@
+/* Using SalesDB, retrieve a list of all orders, along with the related customer, product, and employee details. For each order, display:
+order_id, customer's name, product_name, sales, price, sales person's name*/
+
+SELECT 
+o.orderid,
+o.sales,
+c.firstname AS CustomerFirstName,
+c.lastname AS CustomerLastName,
+p.product AS ProductName,
+p.price,
+e.firstname AS EmployeeFirstName,
+e.lastname  AS EmployeeLastName
+
+
+FROM orders AS o
+LEFT JOIN customers AS c
+ON o.customerid = c.customerid
+LEFT JOIN products AS p 
+ON o.productid = p.productid
+LEFT JOIN employees AS e
+ON o.salespersonid = e.employeeid
