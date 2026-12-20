@@ -1,0 +1,37 @@
+Compare lists with EXCEPT
+The sales manager sends a short survey to every customer who tried a new product this year.
+
+Tables you can use:
+
+Sales.Orders: this year's orders, with CustomerID and ProductID
+
+Sales.OrdersArchive: all older orders, with CustomerID and ProductID
+
+Sales.Products: ProductID, Product
+
+Your task:
+
+Return two columns: CustomerID, Product.
+
+Each row is a customer and a product they bought this year, but never in the archive.
+
+Show each customer and product pair only once.
+
+Sort by CustomerID, then by Product.
+
+-- Customers and the products they bought this year but never before (in the archive)
+-- Other tables: Sales.OrdersArchive, Sales.Products
+-- Delete queries you don't need. Don't comment them out.
+SELECT o.CustomerID,  p.Product
+FROM Sales.Orders AS o
+LEFT JOIN Sales.Products AS p
+ON o.ProductID=p.ProductID
+
+EXCEPT
+
+
+SELECT oa.CustomerID,  pa.Product
+FROM Sales.OrdersArchive AS oa
+LEFT JOIN Sales.Products AS pa
+ON oa.ProductID= pa.ProductID
+
