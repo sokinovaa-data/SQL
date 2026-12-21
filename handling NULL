@@ -1,0 +1,13 @@
+--Handling NULL when joining tables
+ SELECT a.year, a.type, a.orders,b.sales
+ FROM Table1 a
+ JOIN Table2 b
+ ON a.year=b.year
+ AND ISNULL(a.type, '')= ISNULL(b.type, '')
+
+ --Handling NULL when sorting data
+ SELECT customerid, score
+ FROM customers
+ ORDER BY CASE WHEN score IS NULL THEN 1 ELSE 0 END, score
+
+ 
