@@ -1,0 +1,9 @@
+-- display the full names of customers in a single field by merging their first and last names
+-- and add 10 bonus to each customer's score
+
+
+SELECT customerid,firstname, lastname,
+CONCAT(firstname, ' ', COALESCE(lastname, '')) AS fullname, 
+score,
+COALESCE(score,0) + 10 AS ScoreWithBonus
+FROM customers
