@@ -10,3 +10,36 @@ COUNT(*) TotalOrders
 
 FROM orders
 GROUP BY customerid
+____________________________________________________________________________________________________________________________________________________________________________________________
+/* Assign levels with CASE
+The loyalty team starts customer levels based on the score. They need every customer with their level, to send the right welcome message.
+
+Tables you can use:
+
+Sales.Customers: CustomerID, FirstName, Score
+
+Your task:
+
+Return four columns: CustomerID, FirstName, Score, LoyaltyLevel.
+
+LoyaltyLevel: 'Bronze' below 500 points, 'Silver' from 500 points and 'Gold' from 750 points.
+
+A customer always gets the highest level they reach.
+
+A customer without a score gets the level 'No score'.
+
+Sort by CustomerID.
+
+
+*/
+SELECT  CustomerID, 
+        FirstName, 
+        Score, 
+        CASE 
+            WHEN score<500 THEN 'Bronze'
+            WHEN score BETWEEN 500 AND 749 THEN 'Silver'
+            WHEN score>=750 THEN 'Gold'
+            ELSE 'No score'
+        END LoyaltyLevel
+FROM Sales.Customers
+GROUP BY CustomerID
