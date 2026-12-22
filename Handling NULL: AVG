@@ -1,0 +1,25 @@
+
+
+
+
+
+
+
+
+--using the CASE WHEN statement
+SELECT customerid, lastname, score, 
+CASE 
+    WHEN score IS NULL THEN 0
+    ELSE score
+END ScoreClean,
+
+CAST(AVG(CASE 
+    WHEN score IS NULL THEN 0
+    ELSE score
+END ) OVER() AS SIGNED) AVGCustomerClean,
+
+
+CAST(AVG(Score) OVER() AS SIGNED ) AS AvgCustomerWrong
+
+
+FROM customers;
