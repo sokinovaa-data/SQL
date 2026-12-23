@@ -1,0 +1,43 @@
+Sum by status with CASE
+The warehouse manager plans the next deliveries per product. For every ordered product, the manager wants the total units, the units delivered and the units still on the way.
+
+Tables you can use:
+
+Sales.Orders: ProductID, OrderStatus, Quantity
+
+Sales.Products: ProductID, Product
+
+Your task:
+
+Return four columns: Product, TotalUnits, DeliveredUnits, OnTheWayUnits.
+
+Show only the products that were ordered at least once.
+
+TotalUnits: the sum of Quantity over all orders of the product.
+
+DeliveredUnits: the sum of Quantity over the orders with the status 'Delivered'.
+
+OnTheWayUnits: the sum of Quantity over the orders with the status 'Shipped'.
+
+A product with no units in a column shows 0 there.
+
+Sort by Product.
+
+Note: write the statuses exactly as they are stored. Here, 'delivered' does not match 'Delivered'.
+
+-- Units per product: total, delivered and still on the way
+-- Other table: Sales.Products
+-- Delete queries you don't need. Don't comment them out.
+SELECT p.Product, 
+     SUM(o.Quantity) TotalUnits,
+     SUM(CASE WHEN OrderStatus='Delivered' THEN o.Quantity ELSE 0 END) DeliveredUnits,
+     SUM(CASE WHEN  OrderStatus='Shipped' THEN o.Quantity ELSE 0 END)   OnTheWayUnits
+FROM Sales.Orders AS o 
+LEFT JOIN  Sales.Products as p
+ON o.ProductID=p.ProductID
+GROUP BY Product
+
+
+
+
+
